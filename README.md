@@ -1,4 +1,4 @@
-# NaumenTestApp
+# NaumenTestApp - Тестовое задание для вакансии https://hh.ru/vacancy/123636437?hhtmFrom=vacancy_response
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.1.6.
 
