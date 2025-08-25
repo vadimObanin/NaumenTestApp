@@ -1,0 +1,59 @@
+.container {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.filter-section {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.search-input,
+.filter-select {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 150px;
+}
+
+.user-list {
+  padding: 0;
+}
+
+.user-item {
+  list-style-type: none;
+  padding: 10px 14px;
+  margin: 5px 0;
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.user-item:hover {
+  background-color: #e0e0e0;
+}
+
+.user-item.active {
+  padding-left: 10px;
+  border-left: 4px solid green;
+}
+
+.selected-user {
+  margin-top: 20px;
+  padding: 10px;
+  background-color: #eef7ff;
+  border: 1px solid #b3daff;
+  border-radius: 4px;
+  font-size: 16px;
+}

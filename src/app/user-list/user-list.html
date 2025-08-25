@@ -1,0 +1,53 @@
+<div class="container">
+  <h2>Список пользователей</h2>
+
+  <div class="filter-section">
+    <input
+      type="text"
+      placeholder="Поиск по имени..."
+      [value]="searchTerm"
+      (input)="searchTerm = $any($event.target).value; onSearchChange()"
+      class="search-input"
+    />
+
+    <select (change)="onFilterChange($any($event.target).value)" class="filter-select">
+      @for (status of FILTER_STATUS; track status) {
+        <option [value]="status">
+          @switch (status) {
+            @case ('all') {
+              Все
+            }
+            @case ('active') {
+              Только активные
+            }
+            @case ('inactive') {
+              Только неактивные
+            }
+          }
+        </option>
+      }
+    </select>
+  </div>
+
+  @if (pending) {
+    <p>Загрузка...</p>
+  } @else {
+    @for (user of filteredUsers; track user.id) {
+      <li
+        (click)="onUserClick(user)"
+        [class.active]="user.active"
+        class="user-item"
+      >
+        {{ user.name }} ({{ user.email }})
+      </li>
+    } @empty {
+      <p>Пользователи не найдены</p>
+    }
+  }
+
+  @if (selectedUser) {
+    <div class="selected-user">
+      <strong>Email выбранного пользователя:</strong> {{ selectedUser.email }}
+    </div>
+  }
+</div>
